@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../contexts/authContext";
 import {
   LuTrash2,
-  LuRefreshCw,
   LuLock,
   LuShare2,
   LuPencil,
@@ -53,8 +52,6 @@ const ManageStore = ({ store, onBack, onStoreDeleted }) => {
         const data = await response.json();
         console.log(data);
 
-        // 3. Extract your array (fallback to empty array if undefined/null)
-        // Note: Make sure your backend returns 'comment' or 'comments' as an array.
         const fetchedComments = data || [];
 
         setComments(Array.isArray(fetchedComments) ? fetchedComments : []);
@@ -137,7 +134,9 @@ const ManageStore = ({ store, onBack, onStoreDeleted }) => {
           <LuMapPin />
           {currentStore.address}
         </p>
-        <p className="py-5">Rating: {<StarRating rating={store.rating} />}</p>
+        <p className="py-5">
+          Rating: <StarRating rating={currentStore.rating} />
+        </p>
         <h3 className="mt-4 flex-center text-md font-bold">Comments</h3>
         {loadingComments ? (
           <p>Loading comments...</p>

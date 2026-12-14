@@ -7,7 +7,6 @@ const UpdateStore = ({ store, onBack, onStoreUpdated }) => {
     name: store?.name || "",
     description: store?.description || "",
     address: store?.address || "",
-    rating: store?.rating || "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -122,23 +121,6 @@ const UpdateStore = ({ store, onBack, onStoreUpdated }) => {
             onChange={handleInputChange}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Enter store address"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Rating
-          </label>
-          <input
-            type="number"
-            name="rating"
-            value={formData.rating}
-            onChange={handleInputChange}
-            min="0"
-            max="5"
-            step="0.1"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter rating (0-5)"
           />
         </div>
 
